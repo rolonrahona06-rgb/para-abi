@@ -1,0 +1,173 @@
+/* ===== BASE ===== */
+body {
+    margin: 0;
+    height: 100vh;
+    background: #fde0ea;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+}
+
+.container {
+    text-align: center;
+}
+
+/* ===== ABI ===== */
+.abi-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 42px;
+    margin-bottom: 10px;
+    color: #c2185b;
+    letter-spacing: 2px;
+}
+
+/* ===== CANDADO ===== */
+.lock {
+    width: 90px;
+    margin: 0 auto 20px;
+}
+
+.shackle {
+    width: 50px;
+    height: 45px;
+    border: 6px solid #b0b0b0;
+    border-bottom: none;
+    border-radius: 30px 30px 0 0;
+    margin: 0 auto;
+}
+
+.body {
+    width: 90px;
+    height: 70px;
+    background: linear-gradient(#e0e0e0, #bdbdbd);
+    border-radius: 14px;
+    position: relative;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.3);
+}
+
+.keyhole {
+    width: 14px;
+    height: 22px;
+    background: #555;
+    border-radius: 7px;
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.lock.unlock {
+    animation: unlock 1.2s ease forwards;
+}
+
+@keyframes unlock {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05) rotate(-5deg); }
+    100% { transform: scale(0.8) rotate(-8deg); opacity: 0; }
+}
+
+/* ===== FECHA ===== */
+.date-text {
+    color: #c2185b;
+    margin-bottom: 8px;
+}
+
+.date-inputs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.date-inputs input {
+    width: 60px;
+    padding: 6px;
+    text-align: center;
+    font-size: 15px;
+
+    background: #f6c1d1;
+    border: none;
+    border-radius: 10px;
+    color: #6a1b3f;
+    outline: none;
+}
+
+/* ===== BOTÓN ===== */
+button {
+    margin-top: 10px;
+    padding: 8px 16px;
+    background: #ad1457;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #880e4f;
+}
+
+/* ===== SOBRE ===== */
+.envelope {
+    margin-top: 30px;
+    width: 300px;
+    height: 200px;
+    background: #f8bbd0;
+    border-radius: 8px;
+    position: relative;
+    cursor: pointer;
+    overflow: visible;
+}
+
+/* TAPA */
+.flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #f48fb1;
+    clip-path: polygon(0 0, 100% 0, 50% 55%);
+    transform-origin: top;
+    transition: transform 1s ease;
+    z-index: 2;
+}
+
+/* PAPEL */
+.paper {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    width: 280px;
+    min-height: 420px;
+    background: #fff0f5;
+    padding: 24px;
+    box-sizing: border-box;
+    transform: translateY(220px);
+    transition: transform 1.4s ease;
+    z-index: 3;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    border-radius: 4px;
+}
+
+/* TEXTO CARTA */
+.letter-text {
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 16px;
+    color: #6a1b3f;
+    text-align: center;
+    line-height: 1.7;
+}
+
+/* ANIMACIÓN */
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .paper {
+    transform: translateY(-280px);
+}
+
+/* UTIL */
+.hidden {
+    display: none;
+}

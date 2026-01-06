@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Carta</title>
+
+    <!-- Fuente Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1 id="title" class="abi-title">ABI</h1>
+
+    <!-- CANDADO -->
+    <div id="lock" class="lock">
+        <div class="shackle"></div>
+        <div class="body">
+            <div class="keyhole"></div>
+        </div>
+    </div>
+
+    <p class="date-text">Ingresá la fecha</p>
+
+    <div class="date-inputs">
+        <input type="number" id="day" placeholder="DD">
+        <input type="number" id="month" placeholder="MM">
+        <input type="number" id="year" placeholder="AAAA">
+    </div>
+
+    <button onclick="checkDate()">Abrir</button>
+
+    <!-- SOBRE -->
+    <div id="envelope" class="envelope hidden" onclick="openLetter()">
+        <div class="flap"></div>
+
+        <div class="paper">
+            <div class="letter-text">
+                Perdón mi amor, estuve mal ayer o no sé cuándo estés leyendo esto,
+                quiero que sepas que me arrepiento mucho y no está bien lo que hice
+                pero no lo justifico.
+
+                <br><br>
+
+                Quiero que sepas que nunca fue mi intención hacerte sentir mal,
+                por lo contrario todo el día anduve pensando en vos y en qué hacerte,
+                cómo ayudarte aunque sea con boludeces.
+
+                <br><br>
+
+                Gracias por estar para mí aunque a veces actúe como una idiota,
+                mi corazón nunca va a mentirte mi amor.
+
+                <br><br>
+
+                Te amo muchísimo sí y perdón, no te enojes con esta boluda.
+
+                <br><br>
+
+                Te amo, te amo muchísimo más,
+                te amo muchísimo más mi amor.
+            </div>
+        </div>
+    </div>
+
+    <!-- SONIDO -->
+    <audio id="sound" src="unlock.mp3"></audio>
+
+</div>
+
+<script>
+const correctDay = 16;
+const correctMonth = 5;
+const correctYear = 2025;
+
+function checkDate() {
+    const d = +day.value;
+    const m = +month.value;
+    const y = +year.value;
+
+    if (d === correctDay && m === correctMonth && y === correctYear) {
+        sound.play();
+        lock.classList.add("unlock");
+
+        setTimeout(() => {
+            lock.style.display = "none";
+            title.style.display = "none";
+            envelope.classList.remove("hidden");
+        }, 1200);
+    } else {
+        alert("No es la fecha correcta 💔");
+    }
+}
+
+function openLetter() {
+    envelope.classList.add("open");
+}
+</script>
+
+</body>
+</html>
